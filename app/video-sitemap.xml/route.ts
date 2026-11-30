@@ -1,4 +1,5 @@
 import { filmDescription, filmSlug, films, filmUploadDate } from "../../lib/films";
+import { filmPlaybackUrl } from "../../lib/film-playback";
 import { absoluteUrl } from "../../lib/site";
 
 export const dynamic = "force-static";
@@ -24,7 +25,7 @@ export function GET() {
       <video:thumbnail_loc>${xml(thumbnail)}</video:thumbnail_loc>
       <video:title>${xml(film.title)}</video:title>
       <video:description>${xml(description)}</video:description>
-      <video:content_loc>${xml(absoluteUrl(film.video))}</video:content_loc>
+      <video:content_loc>${xml(absoluteUrl(filmPlaybackUrl(film.video)))}</video:content_loc>
       <video:duration>${Math.round(film.durationSeconds ?? 0)}</video:duration>
       <video:publication_date>${xml(filmUploadDate(film))}</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
