@@ -9,6 +9,7 @@ import RecipeFaqs from "../../components/RecipeFaqs";
 import RecipeVisualGuide from "../../components/RecipeVisualGuide";
 import CommunityCookForm from "../../components/CommunityCookForm";
 import FamiliesWhoMadeThis from "../../components/FamiliesWhoMadeThis";
+import { recipeFilterLabels, veganRecipeSwaps } from "../../../lib/at-home-recipe-filters";
 import { getFeaturedRecipe } from "../../../lib/recipes";
 import { buildFaqPageJsonLd } from "../../../lib/recipe-faqs";
 import { getApprovedCommunityCooks } from "../../../lib/community-cooks";
@@ -104,6 +105,8 @@ export default async function RecipePage({
   const publishedAt = featuredRecipePublishedAt(recipe);
   const authorNames = recipe.authorNames ?? [recipe.source?.author ?? recipe.contributorName].filter((name): name is string => Boolean(name));
   const imageDimensions = getRecipeImageDimensions(recipe.image);
+  const filterLabels = recipeFilterLabels[recipe.slug];
+  const veganSwap = veganRecipeSwaps[recipe.slug];
   const recipeJsonLd = {
     "@context": "https://schema.org",
     "@type": "Recipe",
@@ -289,6 +292,13 @@ export default async function RecipePage({
               <RecipeActions title={recipe.title} imageUrl={recipe.image} />
             </div>
             <IngredientMeasurements ingredients={recipe.ingredients} />
+            {(filterLabels?.diet || filterLabels?.cuisine) && (
+              <p className="mt-5 text-sm font-semibold text-[#123C39]">
+                {[filterLabels.diet, filterLabels.cuisine].filter(Boolean).join(" · ")}
+              </p>
+            )}
+            {filterLabels?.dietNote && <p className="mt-2 text-sm text-stone-700">{filterLabels.dietNote}</p>}
+            {veganSwap && <p className="mt-3 text-sm text-stone-700"><strong>Vegan swap.</strong> {veganSwap}</p>}
           </aside>
         </section>
 
