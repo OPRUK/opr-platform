@@ -9,7 +9,8 @@ import RecipeFaqs from "../../components/RecipeFaqs";
 import RecipeVisualGuide from "../../components/RecipeVisualGuide";
 import CommunityCookForm from "../../components/CommunityCookForm";
 import FamiliesWhoMadeThis from "../../components/FamiliesWhoMadeThis";
-import { recipeFilterLabels, veganRecipeSwaps } from "../../../lib/at-home-recipe-filters";
+import { recipeFilterLabels } from "../../../lib/at-home-recipe-filters";
+import { recipeSwaps } from "../../../lib/at-home-recipe-swaps";
 import { getFeaturedRecipe } from "../../../lib/recipes";
 import { buildFaqPageJsonLd } from "../../../lib/recipe-faqs";
 import { getApprovedCommunityCooks } from "../../../lib/community-cooks";
@@ -106,7 +107,7 @@ export default async function RecipePage({
   const authorNames = recipe.authorNames ?? [recipe.source?.author ?? recipe.contributorName].filter((name): name is string => Boolean(name));
   const imageDimensions = getRecipeImageDimensions(recipe.image);
   const filterLabels = recipeFilterLabels[recipe.slug];
-  const veganSwap = veganRecipeSwaps[recipe.slug];
+  const swaps = recipeSwaps[recipe.slug];
   const recipeJsonLd = {
     "@context": "https://schema.org",
     "@type": "Recipe",
@@ -298,7 +299,14 @@ export default async function RecipePage({
               </p>
             )}
             {filterLabels?.dietNote && <p className="mt-2 text-sm text-stone-700">{filterLabels.dietNote}</p>}
-            {veganSwap && <p className="mt-3 text-sm text-stone-700"><strong>Vegan swap.</strong> {veganSwap}</p>}
+            {swaps && (
+              <section aria-labelledby="recipe-swaps-heading" className="mt-6 border-t border-[#DDB765] pt-5 text-stone-700">
+                <h2 id="recipe-swaps-heading" className="font-semibold text-[#123C39]">Vegetarian and vegan swaps</h2>
+                {swaps.vegetarian && <p className="mt-2"><strong>Vegetarian option.</strong> {swaps.vegetarian}</p>}
+                {swaps.vegan && <p className="mt-2"><strong>Vegan option.</strong> {swaps.vegan}</p>}
+                <p className="mt-3 text-sm">Use packaged ingredients labelled suitable for the version you’re making. These swaps keep the original serving size and haven’t been kitchen-tested.</p>
+              </section>
+            )}
           </aside>
         </section>
 
