@@ -50,6 +50,30 @@ export async function loadOpcSocialAnalytics(client: SupabaseClient, forceRefres
   const result = await client.from(opcPostTable).select("platform,post_id,post_title,film_video,metric_value,ignored");
   if (result.error) throw new Error("OPC film matches could not be loaded.");
   const posts = new Map(((result.data ?? []) as StoredPost[]).map((post) => [`${post.platform}:${post.post_id}`, post]));
+  // Repair the five verified Miniature posts previously linked to the original film.
+  const originalSpirit = "suki-and-olive-the-christmas-spirit";
+  const miniatureSpirit = "suki-and-olive-the-christmas-spirit-miniature";
+  const miniaturePostIds = new Set([
+    "facebook:2249851308927758",
+    "youtube:84gMF3apHAs",
+    "tiktok:7711708302857620758",
+    "pinterest:280700989272607797",
+    "linkedin:urn:li:ugcPost:7530964979848601601",
+  ]);
+  if (opcFilms.some((film) => film.id === miniatureSpirit)) {
+    for (const [key, post] of posts) {
+      if (!miniaturePostIds.has(key) || post.film_video !== originalSpirit) continue;
+      const { data, error } = await client.from(opcPostTable)
+        .update({ film_video: miniatureSpirit })
+        .eq("platform", post.platform)
+        .eq("post_id", post.post_id)
+        .eq("film_video", originalSpirit)
+        .select("post_id")
+        .maybeSingle();
+      if (error) throw new Error("The OPC Miniature film matches could not be corrected.");
+      if (data) post.film_video = miniatureSpirit;
+    }
+  }
   const refreshed = connections.flatMap(({ platform, posts: livePosts }) => (livePosts ?? []).filter((post) => post.id).map((post) => ({
     platform, post_id: post.id, post_title: post.title, metric_value: post.views,
     last_synced_at: new Date().toISOString(),
