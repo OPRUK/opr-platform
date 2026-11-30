@@ -5,6 +5,7 @@ import Navigation from "../components/Navigation";
 import TrackedLink from "../components/TrackedLink";
 import PublishedRecipes from "./PublishedRecipes";
 import { applyCommunityRecipeEditorialOverride } from "../../lib/community-recipe-overrides";
+import { atHomeRecipes } from "../../lib/at-home-recipes";
 import { featuredRecipes } from "../../lib/recipes";
 import { recipeCollections } from "../../lib/recipe-collections";
 import { absoluteUrl } from "../../lib/site";
@@ -141,7 +142,7 @@ export default async function FamilyCookbook() {
             </h1>
           </div>
         </section>
-        <section className="at-home-cookbook-link"><h2>Everyday cooking, at home.</h2><p>Recipes for 15 minute meals, family dinners and date night.</p><Link href="/at-home-recipes">Explore At home recipes</Link></section>
+        <section className="at-home-cookbook-link"><h2>Everyday cooking, at home.</h2><p>{atHomeRecipes.length} recipes for 15 minute meals, family dinners and date night.</p><Link href="/at-home-recipes">Explore At home recipes</Link></section>
 
         <section className="bg-[#FFF3DF] px-6 py-12 md:px-8 md:py-16">
           <div className="mx-auto max-w-6xl">

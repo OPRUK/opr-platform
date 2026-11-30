@@ -8,6 +8,7 @@ import HomeRecipePoll from "./components/HomeRecipePoll";
 import TrackedLink from "./components/TrackedLink";
 import { supabase } from "../lib/supabase/client";
 import { cookalongEvent } from "../lib/cookalong-event";
+import { atHomeRecipes } from "../lib/at-home-recipes";
 import { featuredRecipes } from "../lib/recipes";
 
 export const dynamic = "force-dynamic";
@@ -115,7 +116,7 @@ export default async function Home() {
               <div className="home-cooking-copy">
                 <p className="home-cooking-eyebrow">Everyday cooking</p>
                 <h2>At home <em>recipes.</em></h2>
-                <p>100 ideas for 15 minute meals, family dinners and date night. A little inspiration for every day.</p>
+                <p>{atHomeRecipes.length} ideas for 15 minute meals, family dinners and date night. A little inspiration for every day.</p>
                 <Link href="/at-home-recipes" className="home-cooking-button">Explore At home recipes</Link>
               </div>
             </article>

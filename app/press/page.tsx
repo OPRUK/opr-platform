@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Navigation from "../components/Navigation";
+import { atHomeRecipes } from "../../lib/at-home-recipes";
 import { buildMetadata } from "../../lib/metadata";
 import "./press.css";
 export const metadata = buildMetadata({title:"Press and Community Enquiries",description:"Meet Other People's Recipes. The founder story, recipe collection, useful links and press contact for interviews, image permissions and community enquiries.",path:"/press",image:"/images/hero-kitchen-wide.webp"});
@@ -9,7 +10,7 @@ const links=[
  ["/family-cookbook/daves-butter-chicken","A recipe passed on","Dave’s Butter Chicken, learnt from Chaten’s mum and made his own."],
  ["/family-cookbook/robin-vaughans-gingerbread","From the kitchen drawer","Robin Vaughan’s Gingerbread and the family story behind it."],
  ["/films","Meet the people","Explore the OPR Film Collection, including Dave and Rubble."],
- ["/at-home-recipes","Everyday cooking","100 At home recipes for 15 minute meals, family dinners and date night."],
+ ["/at-home-recipes","Everyday cooking",`${atHomeRecipes.length} At home recipes for 15 minute meals, family dinners and date night.`],
  ["/make-me-a-meal","Make me a meal","Turn ingredients from the cupboard and fridge into a meal suggestion."],
  ["/preserve-family-recipes","Keep a family recipe","A free guide to preserving recipes and the stories that belong with them."],
  ["/share","Add a story to the cookbook","How contributors can share a recipe with the Living Cookbook."]
