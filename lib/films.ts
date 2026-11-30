@@ -124,6 +124,48 @@ function film(
 
 const filmsUnordered: Film[] = [
 {
+  "title": "Dave & Rubble | Christmas Dinner for Two",
+  "video": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-films-20261130/dave-and-rubble-christmas-dinner-for-two-final.mp4",
+  "poster": "/images/films/watch-dave-and-rubble-christmas-dinner-for-two.jpg",
+  "captions": "/captions/dave-and-rubble-christmas-dinner-for-two.vtt",
+  "description": "Dave sets the Christmas table for two. Rubble is already thinking about seconds.",
+  "transcript": "Dave: Just you and me this year.\nRubble: Good.\nDave: Fewer people to cook for.\nRubble: Fewer people to ask about seconds.",
+  "uploadDate": "2026-11-30T10:41:24Z",
+  "durationSeconds": 13,
+  "width": 1080,
+  "height": 1920,
+  "posterWidth": 720,
+  "posterHeight": 1280
+},
+{
+  "title": "Dave & Rubble | The Pudding Basin",
+  "video": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-films-20261130/dave-and-rubble-the-pudding-basin-final.mp4",
+  "poster": "/images/films/watch-dave-and-rubble-the-pudding-basin.jpg",
+  "captions": "/captions/dave-and-rubble-the-pudding-basin.vtt",
+  "description": "Dave brings out the Christmas pudding. Rubble has his own thoughts on getting better with age.",
+  "transcript": "Rubble: You made that in October.\nDave: It gets better with age.\nRubble: So do I.\nDave: You still bark at the toaster.",
+  "uploadDate": "2026-11-30T10:41:24Z",
+  "durationSeconds": 13,
+  "width": 1080,
+  "height": 1920,
+  "posterWidth": 720,
+  "posterHeight": 1280
+},
+{
+  "title": "Dave & Rubble | The Serving Spoon",
+  "video": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-films-20261130/dave-and-rubble-the-serving-spoon-final.mp4",
+  "poster": "/images/films/watch-dave-and-rubble-the-serving-spoon.jpg",
+  "captions": "/captions/dave-and-rubble-the-serving-spoon.vtt",
+  "description": "Dave reaches for Gran’s oversized serving spoon. Rubble asks what she used to call seconds.",
+  "transcript": "Rubble: That’s a big spoon.\nDave: Your gran called that a helping.\nRubble: What did she call seconds?\nDave: Finishing up.",
+  "uploadDate": "2026-11-30T10:41:24Z",
+  "durationSeconds": 13,
+  "width": 1080,
+  "height": 1920,
+  "posterWidth": 720,
+  "posterHeight": 1280
+},
+{
   "title": "Dave & Rubble | The Christmas Carrot",
   "video": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-films-20261119/dave-and-rubble-the-christmas-carrot-final.mp4",
   "poster": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-films-20261119/dave-and-rubble-the-christmas-carrot.jpg",
