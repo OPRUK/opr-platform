@@ -837,13 +837,13 @@ export default function AdminDashboard({
   }
 
   if (showNewsletterPanel) {
-    const confirmationMatches = newsletterConfirmation === "SEND OPR NEWSLETTER 1";
+    const confirmationMatches = newsletterConfirmation === "SEND OPR CHRISTMAS NEWSLETTER";
     const newsletterPending = newsletterPendingRecipients.length;
     return (
       <main className="min-h-screen bg-[#EED8B2] px-6 py-10 text-[#123C39] md:px-10">
         <div className="mx-auto max-w-2xl rounded-3xl bg-[#FFF3DF] p-8 shadow-xl shadow-[#1C5A50]/15 md:p-10">
           <p className="text-sm uppercase tracking-[0.3em] text-[#9A622A]">Newsletter</p>
-          <h1 className="mt-3 text-3xl font-bold">Send the welcome newsletter</h1>
+          <h1 className="mt-3 text-3xl font-bold">Send the Christmas newsletter</h1>
           <p className="mt-4 text-stone-700">
             {loadingNewsletterRecipients
               ? "Counting recipients…"
@@ -874,23 +874,23 @@ export default function AdminDashboard({
             </p>
             <button
               type="button"
-              onClick={() => void sendNewsletterTest()}
+              onClick={() => void sendNewsletterTest("christmas-2026")}
               disabled={sendingNewsletterTest || sendingNewsletter}
               className="mt-4 rounded-full border border-[#123C39] px-5 py-2.5 text-sm font-medium transition hover:bg-[#123C39] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {sendingNewsletterTest ? "Sending test…" : "Send test to Chaten"}
+              {sendingNewsletterTest ? "Sending test…" : "Send Christmas test to Chaten"}
             </button>
             {([['november-2026','November newsletter design'],['welcome','Welcome acknowledgement'],['recipe','Recipe acknowledgement'],['opc-newsletter','OPC newsletter design'],['opc-welcome','OPC welcome acknowledgement'],['opc-recipe','OPC cocktail acknowledgement']] as const).map(([preview,label]) => <button key={preview} type="button" onClick={() => void sendNewsletterTest(preview)} disabled={sendingNewsletterTest || sendingNewsletter} className="mt-4 ml-3 rounded-full border border-[#123C39] px-5 py-2.5 text-sm font-medium disabled:opacity-40">{label}: send preview</button>)}
           </div>
 
           <label className="mt-6 block text-sm font-medium">
-            Type <span className="font-mono">SEND OPR NEWSLETTER 1</span> to confirm
+            Type <span className="font-mono">SEND OPR CHRISTMAS NEWSLETTER</span> to confirm
             <input
               type="text"
               value={newsletterConfirmation}
               onChange={(event) => setNewsletterConfirmation(event.target.value)}
               className="mt-2 w-full rounded-xl border border-[#DDB765] bg-white px-4 py-3 font-mono outline-none transition focus:border-[#123C39] focus:ring-2 focus:ring-[#DDB765]/60"
-              placeholder="SEND OPR NEWSLETTER 1"
+              placeholder="SEND OPR CHRISTMAS NEWSLETTER"
               disabled={sendingNewsletter}
             />
           </label>

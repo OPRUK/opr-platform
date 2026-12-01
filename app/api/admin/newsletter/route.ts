@@ -1,5 +1,6 @@
 import { requireAdmin } from "../../../../lib/admin-auth";
-import { firstNewsletterEmail, sendEmail } from "../../../../lib/email";
+import { sendEmail } from "../../../../lib/email";
+import { CHRISTMAS_NEWSLETTER_CONFIRMATION, CHRISTMAS_NEWSLETTER_FROM, CHRISTMAS_NEWSLETTER_ID, christmasNewsletterEmail } from "../../../../lib/christmas-newsletter-2026";
 import { createUnsubscribeLink } from "../../../../lib/unsubscribe";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -21,7 +22,7 @@ type NewsletterFailure = {
 };
 
 const NEWSLETTER_SEND_INTERVAL_MS = 300;
-const NEWSLETTER_ID = "welcome-newsletter-1";
+const NEWSLETTER_ID = CHRISTMAS_NEWSLETTER_ID;
 const INITIAL_SEND_RECOVERY_DEADLINE = Date.parse("2026-09-03T13:05:21.688Z");
 
 function wait(milliseconds: number) {
@@ -146,7 +147,7 @@ export async function POST(request: Request) {
   if (!audience || !client) return Response.json({ error }, { status: 401 });
 
   const body = await request.json().catch(() => ({}));
-  if (body?.confirmation !== "SEND OPR NEWSLETTER 1") {
+  if (body?.confirmation !== CHRISTMAS_NEWSLETTER_CONFIRMATION) {
     return Response.json(
       { error: "The newsletter was not sent. Exact confirmation is required.", recipients: audience.length },
       { status: 400 },
@@ -178,9 +179,11 @@ export async function POST(request: Request) {
     }
     const result = await sendEmail({
       to: subscriber.email,
-      idempotencyKey: `welcome-newsletter-1-${Buffer.from(subscriber.email).toString("base64url")}`,
+      idempotencyKey: `${NEWSLETTER_ID}-${Buffer.from(subscriber.email).toString("base64url")}`,
       retry: { maxAttempts: 4, minimumDelayMs: 1_000 },
-      ...firstNewsletterEmail({ name: subscriber.name, unsubscribeUrl }),
+      from: CHRISTMAS_NEWSLETTER_FROM,
+      headers: { "List-Unsubscribe": `<${unsubscribeUrl}>` },
+      ...christmasNewsletterEmail({ name: subscriber.name, unsubscribeUrl }),
     });
     if (result.sent) {
       const recordError = await recordNewsletterDelivery(client, subscriber, {

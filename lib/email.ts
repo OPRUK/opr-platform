@@ -66,7 +66,11 @@ export async function sendEmail({
   attachments,
   idempotencyKey,
   retry,
+  from: fromOverride,
+  headers: extraHeaders,
 }: {
+  from?: string;
+  headers?: Record<string, string>;
   to: string | string[];
   subject: string;
   html: string;
@@ -109,7 +113,7 @@ export async function sendEmail({
           "Content-Type": "application/json",
           ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
         },
-        body: JSON.stringify({ from, to, subject, html, attachments }),
+        body: JSON.stringify({ from: fromOverride || from, to, subject, html, attachments, ...(extraHeaders ? { headers: extraHeaders } : {}) }),
       });
 
       if (response.ok) {
