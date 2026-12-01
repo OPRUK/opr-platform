@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export default function ChristmasAdventCalendar() {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const observer = useRef<ResizeObserver | null>(null);
-  const [height, setHeight] = useState(0);
+  const [height, setHeight] = useState<number | null>(null);
 
-  useEffect(() => () => observer.current?.disconnect(), []);
-
-  function observeCalendar() {
+  const observeCalendar = useCallback(() => {
     const content = frameRef.current?.contentDocument?.getElementById("advent-content");
     if (!content) return;
 
@@ -18,7 +16,12 @@ export default function ChristmasAdventCalendar() {
     observer.current = new ResizeObserver(resize);
     observer.current.observe(content);
     resize();
-  }
+  }, []);
+
+  useEffect(() => {
+    observeCalendar();
+    return () => observer.current?.disconnect();
+  }, [observeCalendar]);
 
   return (
     <iframe
@@ -28,7 +31,7 @@ export default function ChristmasAdventCalendar() {
       onLoad={observeCalendar}
       aria-hidden={height === 0}
       tabIndex={height === 0 ? -1 : undefined}
-      style={{ border: 0, display: "block", width: "100%", height }}
+      style={{ border: 0, display: "block", width: "100%", height: height ?? "clamp(580px, 90vw, 850px)" }}
     />
   );
 }
