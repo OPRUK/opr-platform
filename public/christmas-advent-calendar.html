@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas at our table | OPR Advent Calendar</title>
+<style>
+:root{color-scheme:light;--ink:#123c39;--muted:#53625b;--cream:#faf5eb;--gold:#e9c98f;--red:#893e3f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,sans-serif}
+header{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:20px 28px;border-bottom:1px solid #dfd1ba}
+.brand{display:flex;gap:12px;align-items:center;font:600 19px Georgia,serif;color:inherit;text-decoration:none}
+.brand img{width:45px;height:45px;object-fit:contain}
+nav{display:flex;gap:18px}nav a{color:var(--ink);font-size:13px;text-underline-offset:4px}
+main{max-width:1220px;margin:auto;padding:36px 28px 44px}
+.calendar{display:grid;grid-template-columns:1fr 1fr;border-radius:22px;overflow:hidden;background:#143b36;color:#fff5e5}
+.feature{display:flex;flex-direction:column;justify-content:end;min-height:530px;padding:36px;background:linear-gradient(180deg,transparent 13%,#101c16b8 60%,#101c16 100%),url('https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-lemon-and-thyme-turkey-crown-stage-3-5eacede941.webp') center/cover}
+.kicker{font-size:11px;font-weight:bold;letter-spacing:.17em;text-transform:uppercase;color:var(--gold)}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:.16em 0 .28em}
+h1{font-size:clamp(48px,6vw,82px);line-height:.95;letter-spacing:-.045em}
+h2{font-size:clamp(28px,3vw,47px);line-height:1.05}
+.feature p:last-child{max-width:35ch;margin:0;line-height:1.55}
+.doors{padding:31px 34px;background:radial-gradient(ellipse at top,#215148,#143b36 78%)}
+.doors p{margin:0 0 19px;font-size:14px;color:#eee2cb}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+.grid button{min-width:0;aspect-ratio:1;border:1px solid #b9a77773;border-radius:9px;background:#24483d;color:#f2dfb1;font:400 clamp(17px,3vw,32px) Georgia}
+.grid button:disabled{background:#163a33;color:#d7d3bc;opacity:.58}
+.grid button:not(:disabled){cursor:pointer}.grid button:not(:disabled):hover{background:#486352}
+.grid .today,.grid .today:hover{background:var(--gold);color:#11342d;border-color:#f6dfb3}
+.grid button[aria-pressed=true]{outline:2px solid #fff2d3;outline-offset:2px}
+.demo{margin:16px 0 0;color:#e6ddc6;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.demo button{background:none;border:0;color:#f8e4b8;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.reveal{margin-top:18px;display:grid;grid-template-columns:1fr 1.15fr;align-items:stretch;border-radius:17px;overflow:hidden;background:#fffaf0;border:1px solid #e4d4bb}
+.reveal img{width:100%;height:100%;max-height:290px;object-fit:cover}
+.reveal article{padding:clamp(20px,4vw,42px);align-self:center}
+.reveal .kicker{color:var(--red)}.reveal p{line-height:1.5;color:var(--muted)}.reveal a{color:var(--ink);font-weight:650;text-underline-offset:4px}
+[hidden]{display:none}
+button:focus-visible,a:focus-visible{outline:3px solid #e9b95c;outline-offset:4px}
+@media(max-width:760px){header,main{padding-left:14px;padding-right:14px}nav a:first-child{display:none}.calendar,.reveal{grid-template-columns:1fr}.feature{min-height:320px;padding:22px}.doors{padding:23px 19px}.grid{gap:6px}.reveal img{max-height:210px}.demo{font-size:11px}}
+
+/* Printed details give the calendar the feel of a card on the mantelpiece. */
+body{background:radial-gradient(circle at 14% 8%,#fffaf0 0,transparent 28%),#f5ebdb}
+.calendar{position:relative;box-shadow:0 15px 42px #40281827;border:5px solid #fff5e4}
+.feature{position:relative;isolation:isolate;border-right:1px solid #f8d99c75}
+.feature::before{content:"";position:absolute;inset:17px;border:1px solid #f8dc9f80;border-radius:12px;pointer-events:none;z-index:-1}
+.feature .kicker{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;background:#762e3a;color:#fff4ce;padding:7px 11px;border-radius:20px;box-shadow:0 2px 9px #20120e55}
+.feature .kicker::before{content:"✦";font-size:13px;color:#ffd686}
+.doors{position:relative;background:radial-gradient(circle at 10px 10px,#f5dfa52a 1px,transparent 1.5px) 0 0/22px 22px,radial-gradient(ellipse at top,#27594f,#163b34 80%)}
+.doors h2::before,.doors h2::after{content:"✦";color:#ecc882;font-size:.45em;vertical-align:middle;margin:0 .55em}
+.doors h2::before{margin-left:0}
+.grid{gap:10px}
+.grid button{--paper:#a24046;--trim:#ffd3a9;position:relative;isolation:isolate;overflow:hidden;opacity:1;border:1px solid var(--trim);border-radius:6px;background:var(--paper);color:#ffefd6;box-shadow:inset 0 0 0 3px #24170734,0 3px 0 #081e19;font-weight:600;text-shadow:0 1px #351b1d}
+.grid button:nth-child(3n+2){--paper:#2c6654;--trim:#a4c6a5}
+.grid button:nth-child(3n){--paper:#96602e;--trim:#edcd9d}
+.grid button:nth-child(7n){--paper:#823849;--trim:#f2b5b6}
+.grid button::before{content:"";position:absolute;inset:5px;border:1px dashed #f7dfae87;border-radius:2px;z-index:-1}
+.grid button::after{content:"✧";position:absolute;bottom:4px;right:5px;font:13px Georgia;color:var(--trim)}
+.grid button:disabled{opacity:.78;background:var(--paper);color:#ffe9d0}
+.grid button:not(:disabled):hover{filter:brightness(1.18);translate:0 -2px}
+.grid button:not(:disabled){transition:translate .16s,filter .16s}
+.grid .today,.grid .today:hover{background:linear-gradient(135deg,#ffdf91,#e9b062);color:#522f23;border-color:#fff1c5;text-shadow:none;box-shadow:inset 0 0 0 3px #fff6da99,0 3px 0 #081e19,0 0 18px #ffcf7466}
+.grid .today::before{border-color:#92593385}
+.grid .today::after{content:"★";color:#822f40}
+.grid button[aria-pressed=true]{background:#ffedc4;color:#66353a;text-shadow:none}
+.reveal{position:relative;border-top:4px solid #933b46;box-shadow:0 8px 24px #40281817}
+.reveal.revealed{animation:unfold .4s ease-out both;transform-origin:top center}
+@keyframes unfold{from{opacity:0;transform:perspective(680px) rotateX(-12deg) translateY(-7px)}to{opacity:1;transform:none}}
+.spark{position:absolute;left:var(--x);top:0;color:var(--colour);font-size:var(--size);pointer-events:none;animation:fall .8s ease-out both;z-index:2}
+@keyframes fall{from{transform:translate(0,-8px) rotate(0);opacity:1}to{transform:translate(var(--drift),85px) rotate(170deg);opacity:0}}
+@media(max-width:760px){.feature{border-right:0}.feature::before{inset:10px}.grid{gap:7px}.grid button::after{bottom:3px;right:3px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.grid button,.reveal.revealed,.spark{animation:none;transition:none}.spark{display:none}}
+
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow span{position:absolute;left:var(--x);top:-14px;color:#fff4d5;font-size:var(--size);opacity:0;animation:snowfall var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes snowfall{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.55}84%{opacity:.45}100%{opacity:0;transform:translate(30px,540px) rotate(175deg)}}
+.doors>*:not(.snow){position:relative;z-index:1}
+.grid button.opening,.grid button[aria-pressed=true]{background:#0f2f28;border-color:#f3cc83;box-shadow:inset 0 3px 14px #081b14;overflow:visible}
+.grid button.opening::before,.grid button.opening::after,.grid button[aria-pressed=true]::before,.grid button[aria-pressed=true]::after{visibility:hidden}
+.door-number{display:inline-block}
+.door-panel{display:none;pointer-events:none;position:absolute;inset:-1px;transform-origin:left center;border-radius:6px;place-items:center;background:linear-gradient(135deg,#ffe6a0,#d59a56);color:#6a3432;text-shadow:none;border:1px solid #fff3c6;box-shadow:inset 0 0 0 4px #ffefc5a3,2px 2px 8px #09181166}
+.grid .opening .door-panel{display:grid;animation:open-door .56s cubic-bezier(.35,.65,.25,1) forwards}
+.grid .opening .door-number,.grid button[aria-pressed=true] .door-number{color:#ffe5a0;text-shadow:none}
+@keyframes open-door{0%{transform:perspective(240px) rotateY(0)}65%{opacity:1}100%{transform:perspective(240px) rotateY(-112deg);opacity:0}}
+.grid .today:not(.opening):not([aria-pressed=true])::after{animation:twinkle 2.2s ease-in-out infinite}
+@keyframes twinkle{50%{scale:1.4;rotate:18deg;filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){.snow,.grid .opening .door-panel{display:none}.grid .today::after{animation:none!important}}
+body{background:transparent}main{padding:8px 15px 22px}.feature,.doors{min-width:0}@media(max-width:760px){main{padding:4px 8px 16px}}</style>
+</head>
+<body>
+<main id="advent-content">
+<section class="calendar" aria-labelledby="calendar-title">
+<div class="feature">
+<span class="kicker">1–24 December</span>
+<h1 id="calendar-title">Christmas<br>at our table</h1>
+<p>Open a door each day for a recipe, a little Christmas prep or a film to watch while the kettle boils.</p>
+</div>
+<div class="doors">
+<div id="snow" class="snow" aria-hidden="true"></div>
+<h2>Advent calendar</h2>
+<p id="prompt">The first door is ready to open.</p>
+<div class="grid" id="grid" aria-label="Advent calendar doors"></div>
+
+</div>
+</section>
+<section id="reveal" class="reveal" aria-labelledby="reveal-title" hidden>
+<img id="reveal-image" alt="">
+<article>
+<span class="kicker" id="reveal-label"></span>
+<h2 id="reveal-title" tabindex="-1"></h2>
+<p id="reveal-copy"></p>
+<a id="reveal-link"></a>
+</article>
+</section>
+</main>
+<script>
+const days = {
+  1: { label: 'Cook', title: 'Rosemary roast potatoes', copy: 'For a crisp edge, let the parboiled potatoes steam dry, then give the colander a shake to roughen them up.', link: 'Read the recipe', url: 'https://otherpeoplesrecipes.co.uk/family-cookbook/christmas-rosemary-roast-potatoes', image: 'https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-rosemary-roast-potatoes-stage-3-99d9a35b43.webp', alt: 'Golden rosemary roast potatoes' },
+  2: { label: 'Watch', title: 'Christmas Dinner for Two', copy: 'Dave sets the table for a quiet Christmas. Rubble is already thinking about seconds.', link: 'Watch the short', url: 'https://otherpeoplesrecipes.co.uk/films/dave-and-rubble-christmas-dinner-for-two', image: 'https://otherpeoplesrecipes.co.uk/images/films/watch-dave-and-rubble-christmas-dinner-for-two.jpg', alt: 'Dave and Rubble in Christmas Dinner for Two' },
+  3: { label: 'Get ahead', title: 'Make room in the oven', copy: 'Keep the oven free for dishes that need to roast, bake or crisp up. Choose a few jobs you can finish the day before.', link: 'Explore Christmas recipes', url: 'https://otherpeoplesrecipes.co.uk/christmas', image: 'https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-lemon-and-thyme-turkey-crown-stage-3-5eacede941.webp', alt: 'A golden turkey crown with lemon and thyme' }
+};
+
+Object.assign(days, {"4": {"label": "Cook", "title": "Leek and potato soup", "copy": "Leek and potato soup for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-leek-and-potato-soup", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-leek-and-potato-soup-stage-3-4eb0c080e0.webp", "alt": "Leek and potato soup"}, "5": {"label": "Cook", "title": "Baked camembert with cranberry toast", "copy": "Baked camembert with cranberry toast for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-baked-camembert-with-cranberry-toast", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-baked-camembert-with-cranberry-toast-stage-3-dc12c8e337.webp", "alt": "Baked camembert with cranberry toast"}, "6": {"label": "Cook", "title": "Squash and nutmeg soup", "copy": "Squash and nutmeg soup for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-roast-squash-and-nutmeg-soup", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-roast-squash-and-nutmeg-soup-stage-3-7d6f957f98.webp", "alt": "Squash and nutmeg soup"}, "7": {"label": "Cook", "title": "Warm feta with orange and thyme", "copy": "Warm feta with orange and thyme for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-warm-feta-with-orange-and-thyme", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-warm-feta-with-orange-and-thyme-stage-3-331073f8b1.webp", "alt": "Warm feta with orange and thyme"}, "8": {"label": "Cook", "title": "Smoked salmon and dill blinis", "copy": "Smoked salmon and dill blinis for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-smoked-salmon-and-dill-blinis", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-smoked-salmon-and-dill-blinis-stage-3-fe3842f0fd.webp", "alt": "Smoked salmon and dill blinis"}, "9": {"label": "Cook", "title": "Spinach and ricotta pastry rolls", "copy": "Spinach and ricotta pastry rolls for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-spinach-and-ricotta-pastry-rolls", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-spinach-and-ricotta-pastry-rolls-stage-3-924e7da71b.webp", "alt": "Spinach and ricotta pastry rolls"}, "10": {"label": "Cook", "title": "Carrot and ginger soup", "copy": "Carrot and ginger soup for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-carrot-and-ginger-soup", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-carrot-and-ginger-soup-stage-3-495d46f68b.webp", "alt": "Carrot and ginger soup"}, "11": {"label": "Cook", "title": "Classic prawn cocktail", "copy": "Classic prawn cocktail for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-classic-prawn-cocktail", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-classic-prawn-cocktail-stage-3-a5c03499da.webp", "alt": "Classic prawn cocktail"}, "12": {"label": "Cook", "title": "Parsnip and apple soup", "copy": "Parsnip and apple soup for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-parsnip-and-apple-soup", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-parsnip-and-apple-soup-stage-3-79f24250e3.webp", "alt": "Parsnip and apple soup"}, "13": {"label": "Cook", "title": "Caramelised red onion and thyme tartlets", "copy": "Caramelised red onion and thyme tartlets for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-caramelised-red-onion-and-thyme-tartlets", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-caramelised-red-onion-and-thyme-tartlets-stage-3-3ca3c9d94c.webp", "alt": "Caramelised red onion and thyme tartlets"}, "14": {"label": "Cook", "title": "Orange and fennel winter salad", "copy": "Orange and fennel winter salad for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-orange-and-fennel-winter-salad", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-orange-and-fennel-winter-salad-stage-3-ab126cd0ea.webp", "alt": "Orange and fennel winter salad"}, "15": {"label": "Cook", "title": "Chestnut and mushroom soup", "copy": "Chestnut and mushroom soup for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-chestnut-and-mushroom-soup", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-chestnut-and-mushroom-soup-stage-3-663af9a0eb.webp", "alt": "Chestnut and mushroom soup"}, "16": {"label": "Cook", "title": "Creamy mushroom tartlets", "copy": "Creamy mushroom tartlets for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-creamy-mushroom-tartlets", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-creamy-mushroom-tartlets-stage-3-504a74bc88.webp", "alt": "Creamy mushroom tartlets"}, "17": {"label": "Cook", "title": "Beetroot and white bean dip", "copy": "Beetroot and white bean dip for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-beetroot-and-white-bean-dip", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-beetroot-and-white-bean-dip-stage-3-7321aab83f.webp", "alt": "Beetroot and white bean dip"}, "18": {"label": "Cook", "title": "Garlic mushroom crostini", "copy": "Garlic mushroom crostini for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-garlic-mushroom-crostini", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-garlic-mushroom-crostini-stage-3-d31e4f7077.webp", "alt": "Garlic mushroom crostini"}, "19": {"label": "Cook", "title": "Ham hock and mustard crostini", "copy": "Ham hock and mustard crostini for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-ham-hock-and-mustard-crostini", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-ham-hock-and-mustard-crostini-stage-3-b1ae84ad27.webp", "alt": "Ham hock and mustard crostini"}, "20": {"label": "Cook", "title": "Pear and Stilton walnut cups", "copy": "Pear and Stilton walnut cups for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-pear-and-stilton-walnut-cups", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-pear-and-stilton-walnut-cups-stage-3-c882d5b915.webp", "alt": "Pear and Stilton walnut cups"}, "21": {"label": "Cook", "title": "Garlic and parsley baked scallops", "copy": "Garlic and parsley baked scallops for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-garlic-and-parsley-baked-scallops", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-garlic-and-parsley-baked-scallops-stage-3-d1878a7f14.webp", "alt": "Garlic and parsley baked scallops"}, "22": {"label": "Cook", "title": "Mushroom and lentil vegan Wellington", "copy": "Mushroom and lentil vegan Wellington for your Christmas table. This original OPR main serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-mushroom-and-lentil-vegan-wellington", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-mushroom-and-lentil-vegan-wellington-stage-3-de42158917.webp", "alt": "Mushroom and lentil vegan Wellington"}, "23": {"label": "Cook", "title": "Lemon and rosemary butter-bean crostini", "copy": "Lemon and rosemary butter-bean crostini for your Christmas table. This original OPR starter serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-lemon-and-rosemary-butter-bean-crostini", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-lemon-and-rosemary-butter-bean-crostini-stage-3-7c5b2271fb.webp", "alt": "Lemon and rosemary butter-bean crostini"}, "24": {"label": "Cook", "title": "Lemon and thyme turkey crown", "copy": "Lemon and thyme turkey crown for your Christmas table. This original OPR main serves 6; follow the method below for quantities, cooking stages and any resting or chilling time.", "link": "Read the recipe", "url": "/family-cookbook/christmas-lemon-and-thyme-turkey-crown", "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-lemon-and-thyme-turkey-crown-stage-3-5eacede941.webp", "alt": "Lemon and thyme turkey crown"}});
+
+const grid = document.getElementById('grid');
+const reveal = document.getElementById('reveal');
+const londonDate = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+const parts = Object.fromEntries(londonDate.map(({type,value}) => [type,value]));
+const isAdvent = parts.year === '2026' && parts.month === '12';
+const date = isAdvent ? Math.min(Number(parts.day), 24) : 0;
+if (!isAdvent) document.getElementById('advent-content').hidden = true;
+let revealTimer;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const snow = document.getElementById('snow');
+
+for (let index = 0; index < 19; index++) {
+  const flake = document.createElement('span');
+  flake.textContent = index % 4 === 0 ? '✦' : '·';
+  flake.style.setProperty('--x', (index * 37 % 97) + '%');
+  flake.style.setProperty('--size', (8 + index % 5 * 3) + 'px');
+  flake.style.setProperty('--duration', (6 + index % 7) + 's');
+  flake.style.setProperty('--delay', '-' + (index * 1.3 % 11) + 's');
+  snow.append(flake);
+}
+
+function renderDoors() {
+  grid.replaceChildren();
+  document.getElementById('prompt').textContent = date === 1 ? 'The first door is ready to open.' : date === 24 ? 'Every door is ready to open.' : 'Open today’s door, or catch up on earlier days.';
+  for (let day = 1; day <= 24; day++) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    const number = document.createElement('span');
+    number.className = 'door-number';
+    number.textContent = day;
+    const panel = document.createElement('span');
+    panel.className = 'door-panel';
+    panel.setAttribute('aria-hidden', 'true');
+    panel.textContent = day;
+    button.append(number, panel);
+    button.disabled = day > date;
+    button.classList.toggle('today', day === date);
+    button.setAttribute('aria-label', day > date ? day + ' December, locked' : 'Open ' + day + ' December');
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      clearTimeout(revealTimer);
+      grid.querySelector('.opening')?.classList.remove('opening');
+      if (reducedMotion.matches) {
+        openDoor(day, button);
+        return;
+      }
+      button.classList.add('opening');
+      revealTimer = setTimeout(() => {
+        button.classList.remove('opening');
+        openDoor(day, button);
+      }, 560);
+    });
+    grid.append(button);
+  }
+}
+
+function openDoor(day, button) {
+  const item = days[day];
+  const title = document.getElementById('reveal-title');
+  const image = document.getElementById('reveal-image');
+  const link = document.getElementById('reveal-link');
+  grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-pressed', 'true');
+  document.getElementById('reveal-label').textContent = day + ' December · ' + item.label;
+  title.textContent = item.title;
+  document.getElementById('reveal-copy').textContent = item.copy;
+  image.src = item.image;
+  image.alt = item.alt;
+  link.href = item.url;
+  link.target = "_top";
+  link.textContent = item.link;
+  reveal.hidden = false;
+  reveal.classList.remove('revealed');
+  requestAnimationFrame(() => reveal.classList.add('revealed'));
+  if (!reducedMotion.matches) {
+    for (let index = 0; index < 12; index++) {
+      const spark = document.createElement('span');
+      spark.className = 'spark';
+      spark.setAttribute('aria-hidden', 'true');
+      spark.textContent = index % 2 ? '✧' : '✦';
+      spark.style.setProperty('--x', 12 + index * 7 + '%');
+      spark.style.setProperty('--drift', (index - 6) * 9 + 'px');
+      spark.style.setProperty('--size', 12 + index % 4 * 4 + 'px');
+      spark.style.setProperty('--colour', ['#a0414c', '#ba8430', '#2c6654'][index % 3]);
+      reveal.append(spark);
+      spark.addEventListener('animationend', () => spark.remove(), { once: true });
+    }
+  }
+  title.focus({preventScroll:true});
+  requestAnimationFrame(() => title.scrollIntoView({block:"nearest",behavior: reducedMotion.matches ? "instant" : "smooth"}));
+}
+
+renderDoors();
+</script>
+</body>
+</html>

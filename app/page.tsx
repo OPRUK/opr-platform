@@ -1,3 +1,4 @@
+import ChristmasAdventCalendar from "./components/ChristmasAdventCalendar";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Navigation from "./components/Navigation";
@@ -100,6 +101,7 @@ export default async function Home() {
             </div>
           </div>
         </HomeHero>
+        <ChristmasAdventCalendar />
         <section className="home-cooking" aria-label="More ways to cook with OPR">
           <div className="home-cooking-grid">
             <article className="home-cooking-card">
