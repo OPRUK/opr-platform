@@ -393,8 +393,8 @@ function RecipeOfWeekFallback() {
       <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[2rem] bg-[#1C5A50] shadow-2xl md:grid-cols-2">
         <div className="relative min-h-[340px]">
           <Image
-            src="/images/recipes/jennifers-ginger-cream-ice.webp"
-            alt="Cream ice with small golden pieces of stem ginger in a ceramic bowl"
+            src="https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-lemon-and-thyme-turkey-crown-stage-3-5eacede941.webp"
+            alt="A roast turkey crown, serving illustration"
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"
@@ -403,22 +403,22 @@ function RecipeOfWeekFallback() {
 
         <div className="flex flex-col justify-center p-9 text-[#FFF3DF] md:p-14">
           <p className="text-sm uppercase tracking-[0.35em] text-[#FFF3DF]">
-            November Recipe of the Month · OPR’s editorial choice
+            December Recipe of the Month · OPR’s editorial choice
           </p>
           <h2 className="mt-5 text-4xl font-bold leading-tight md:text-5xl">
-            Jennifer&apos;s Ginger Cream Ice
+            Clementine, maple and miso turkey crown
           </h2>
           <p className="mt-3 text-sm uppercase tracking-[0.25em] text-[#FFF3DF]">
-            Shared by Jennifer Benyon Tinker
+            From the OPR kitchen
           </p>
           <p className="mt-7 text-lg leading-8 text-[#FFF3DF]">
-            A treasured no-churn cream ice, inspired by Sonia Allison’s 1968 cookbook and made Jennifer’s own with little pieces of stem ginger. No ice cream machine or freezer bowl needed.
+            A twist on the Christmas Day centrepiece. Clementine and maple glaze the skin, and white miso brings a savoury depth. Serve it with crisp rosemary roast potatoes.
           </p>
           <Link
-            href="/family-cookbook/jennifers-ginger-cream-ice"
+            href="/family-cookbook/christmas-clementine-maple-and-miso-turkey-crown"
             className="mt-9 inline-flex w-fit items-center rounded-full bg-[#DDB765] px-7 py-4 font-medium text-[#08231F] transition hover:scale-105 hover:bg-[#DDB765]"
           >
-            Make Jennifer&apos;s ginger cream ice
+            Make the turkey crown
           </Link>
         </div>
       </div>

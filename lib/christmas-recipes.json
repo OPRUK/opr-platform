@@ -1,4 +1,50 @@
 [
+{
+  "slug": "christmas-clementine-maple-and-miso-turkey-crown",
+  "title": "Clementine, maple and miso turkey crown",
+  "place": "Christmas at the OPR table",
+  "story": "Our December Recipe of the Month keeps the traditional turkey crown and gives it a glossy clementine and maple glaze. White miso brings a savoury edge. Serve with crisp rosemary roast potatoes and your favourite Christmas sides.",
+  "ingredients": [
+    "2 kg bone-in turkey crown, fully defrosted",
+    "1 tbsp olive oil",
+    "½ tsp fine salt",
+    "½ tsp black pepper",
+    "3 clementines, finely grated zest of 2 and 60 ml juice",
+    "2 tbsp pure maple syrup",
+    "1 tbsp white miso",
+    "20 g unsalted butter"
+  ],
+  "method": [
+    "Heat the oven to 190°C, 170°C fan. Use a fully defrosted crown and check the pack for cooking instructions for your joint. Pat the skin dry with kitchen paper. Put the crown in a roasting tin and rub the skin with olive oil, salt and pepper. Do not wash raw poultry.",
+    "Roast according to the pack. Allow around 2 hours for a 2 kg bone-in crown as a guide. Cover loosely with foil if the skin is browning early.",
+    "While it roasts, simmer the clementine zest and juice with the maple syrup for 4–5 minutes, until slightly reduced. Take off the heat and whisk in the miso and butter. Put the glaze into a clean bowl and use a separate clean brush for the turkey.",
+    "About 20 minutes before the end of the expected roasting time, brush the glaze thinly over the skin and return the crown to the oven uncovered. Check after 10 minutes and cover loosely with foil if the glaze darkens too fast. Discard any glaze left in the bowl after brushing.",
+    "Use a clean food thermometer in more than one thick part of the breast, clear of bone. Each must reach 75°C for at least 30 seconds or 70°C for at least 2 minutes. Keep roasting and recheck if necessary. Rest loosely covered for 20–30 minutes on a clean board before carving."
+  ],
+  "image": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-20261113/christmas-lemon-and-thyme-turkey-crown-stage-3-5eacede941.webp",
+  "category": "Main",
+  "number": "311",
+  "prepTime": "PT20M",
+  "cookTime": "PT120M",
+  "serves": "6",
+  "datePublished": "2026-12-01",
+  "faqs": [],
+  "editorialLabel": "Christmas at the OPR table",
+  "christmasCourse": "Mains",
+  "christmasMenus": [
+    "general"
+  ],
+  "notes": [
+    {
+      "title": "From the OPR kitchen",
+      "text": "Editorial recipe. Cooking time is a guide and excludes resting. The photograph is a serving illustration."
+    },
+    {
+      "title": "Check the miso",
+      "text": "Miso contains soya. Check the label for other allergens. Use a mild white miso so the clementine comes through."
+    }
+  ]
+},
   {
     "slug": "christmas-classic-prawn-cocktail",
     "title": "Classic prawn cocktail",
