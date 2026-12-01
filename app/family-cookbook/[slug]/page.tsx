@@ -10,6 +10,7 @@ import RecipeVisualGuide from "../../components/RecipeVisualGuide";
 import CommunityCookForm from "../../components/CommunityCookForm";
 import FamiliesWhoMadeThis from "../../components/FamiliesWhoMadeThis";
 import { recipeFilterLabels } from "../../../lib/at-home-recipe-filters";
+import { getNonVegetarianOption } from "../../../lib/at-home-non-vegetarian-options";
 import { recipeSwaps } from "../../../lib/at-home-recipe-swaps";
 import { getFeaturedRecipe } from "../../../lib/recipes";
 import { buildFaqPageJsonLd } from "../../../lib/recipe-faqs";
@@ -108,6 +109,7 @@ export default async function RecipePage({
   const imageDimensions = getRecipeImageDimensions(recipe.image);
   const filterLabels = recipeFilterLabels[recipe.slug];
   const swaps = recipeSwaps[recipe.slug];
+  const nonVegetarianOption = getNonVegetarianOption(recipe, filterLabels?.diet);
   const recipeJsonLd = {
     "@context": "https://schema.org",
     "@type": "Recipe",
@@ -299,6 +301,13 @@ export default async function RecipePage({
               </p>
             )}
             {filterLabels?.dietNote && <p className="mt-2 text-sm text-stone-700">{filterLabels.dietNote}</p>}
+            {nonVegetarianOption && (
+              <details className="mt-6 border-t border-[#DDB765] pt-5 text-stone-700">
+                <summary className="cursor-pointer font-semibold text-[#123C39]">Make it non-vegetarian</summary>
+                <p className="mt-2"><strong>Use</strong> {nonVegetarianOption.ingredient}.</p>
+                <p className="mt-2">{nonVegetarianOption.method}</p>
+              </details>
+            )}
             {swaps && (
               <section aria-labelledby="recipe-swaps-heading" className="mt-6 border-t border-[#DDB765] pt-5 text-stone-700">
                 <h2 id="recipe-swaps-heading" className="font-semibold text-[#123C39]">Vegetarian and vegan swaps</h2>
