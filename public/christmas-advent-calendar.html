@@ -122,11 +122,18 @@ Object.assign(days, {"4": {"label": "Cook", "title": "Leek and potato soup", "co
 
 const grid = document.getElementById('grid');
 const reveal = document.getElementById('reveal');
-const londonDate = new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-const parts = Object.fromEntries(londonDate.map(({type,value}) => [type,value]));
-const isAdvent = parts.year === '2026' && parts.month === '12';
-const date = isAdvent ? Math.min(Number(parts.day), 24) : 0;
-if (!isAdvent) document.getElementById('advent-content').hidden = true;
+const londonClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit'
+});
+const content = document.getElementById('advent-content');
+
+function londonDoor() {
+  const parts = Object.fromEntries(londonClock.formatToParts(new Date()).map(({type,value}) => [type,value]));
+  return parts.year === '2026' && parts.month === '12' ? Math.min(Number(parts.day), 24) : 0;
+}
+
+let date = londonDoor();
+content.hidden = date === 0;
 let revealTimer;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const snow = document.getElementById('snow');
@@ -159,24 +166,26 @@ function renderDoors() {
     button.classList.toggle('today', day === date);
     button.setAttribute('aria-label', day > date ? day + ' December, locked' : 'Open ' + day + ' December');
     button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => {
-      clearTimeout(revealTimer);
-      grid.querySelector('.opening')?.classList.remove('opening');
-      if (reducedMotion.matches) {
-        openDoor(day, button);
-        return;
-      }
-      button.classList.add('opening');
-      revealTimer = setTimeout(() => {
-        button.classList.remove('opening');
-        openDoor(day, button);
-      }, 560);
-    });
+    button.addEventListener('click', () => animateDoor(day, button));
     grid.append(button);
   }
 }
 
-function openDoor(day, button) {
+function animateDoor(day, button, userInitiated = true) {
+  clearTimeout(revealTimer);
+  grid.querySelector('.opening')?.classList.remove('opening');
+  if (reducedMotion.matches) {
+    openDoor(day, button, userInitiated);
+    return;
+  }
+  button.classList.add('opening');
+  revealTimer = setTimeout(() => {
+    button.classList.remove('opening');
+    openDoor(day, button, userInitiated);
+  }, 560);
+}
+
+function openDoor(day, button, userInitiated) {
   const item = days[day];
   const title = document.getElementById('reveal-title');
   const image = document.getElementById('reveal-image');
@@ -208,11 +217,26 @@ function openDoor(day, button) {
       spark.addEventListener('animationend', () => spark.remove(), { once: true });
     }
   }
-  title.focus({preventScroll:true});
-  requestAnimationFrame(() => title.scrollIntoView({block:"nearest",behavior: reducedMotion.matches ? "instant" : "smooth"}));
+  if (userInitiated) {
+    title.focus({preventScroll:true});
+    requestAnimationFrame(() => title.scrollIntoView({block:"nearest",behavior: reducedMotion.matches ? "instant" : "smooth"}));
+  }
+}
+
+function syncCalendar() {
+  const next = londonDoor();
+  if (next === date) return;
+  clearTimeout(revealTimer);
+  date = next;
+  content.hidden = date === 0;
+  if (!date) return;
+  renderDoors();
+  animateDoor(date, grid.children[date - 1], false);
 }
 
 renderDoors();
+setInterval(syncCalendar, 500);
+document.addEventListener('visibilitychange', syncCalendar);
 </script>
 </body>
 </html>
