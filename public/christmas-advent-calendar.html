@@ -83,7 +83,10 @@ body{background:radial-gradient(circle at 14% 8%,#fffaf0 0,transparent 28%),#f5e
 .grid .today:not(.opening):not([aria-pressed=true])::after{animation:twinkle 2.2s ease-in-out infinite}
 @keyframes twinkle{50%{scale:1.4;rotate:18deg;filter:brightness(1.35)}}
 @media(prefers-reduced-motion:reduce){.snow,.grid .opening .door-panel{display:none}.grid .today::after{animation:none!important}}
-body{background:transparent}main{padding:8px 15px 22px}.feature,.doors{min-width:0}@media(max-width:760px){main{padding:4px 8px 16px}}</style>
+body{background:transparent}main{padding:8px 15px 22px}.feature,.doors{min-width:0}@media(max-width:760px){main{padding:4px 8px 16px}}.advent-film{grid-column:1/-1;border-top:1px solid #e4d4bb;padding:clamp(18px,4vw,30px);text-align:center}
+.advent-film h3{margin:0 0 12px;font:normal clamp(21px,4vw,28px) Georgia,serif;color:#34212f}
+.advent-film video{display:block;width:min(100%,340px);aspect-ratio:9/16;margin:auto;border-radius:10px;background:#20191a}
+</style>
 </head>
 <body>
 <main id="advent-content">
@@ -109,6 +112,12 @@ body{background:transparent}main{padding:8px 15px 22px}.feature,.doors{min-width
 <p id="reveal-copy"></p>
 <a id="reveal-link"></a>
 </article>
+<div class="advent-film" id="advent-intro" hidden>
+<h3 id="advent-intro-title">Dave &amp; Rubble · One Door a Day</h3>
+<video id="advent-intro-video" controls playsinline preload="none" poster="/opr-one-door-a-day-poster.jpg" aria-labelledby="advent-intro-title">
+<track kind="captions" src="/opr-one-door-a-day.vtt" srclang="en" label="English">
+</video>
+</div>
 </section>
 </main>
 <script>
@@ -200,6 +209,14 @@ function openDoor(day, button, userInitiated) {
   link.href = item.url;
   link.target = "_top";
   link.textContent = item.link;
+  const intro = document.getElementById('advent-intro');
+  const video = document.getElementById('advent-intro-video');
+  intro.hidden = day !== 1;
+  if (day === 1) {
+    if (!video.getAttribute('src')) video.src = "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/advent-films-20261201/opr-one-door-a-day-advent-review.mp4";
+  } else {
+    video.pause();
+  }
   reveal.hidden = false;
   reveal.classList.remove('revealed');
   requestAnimationFrame(() => reveal.classList.add('revealed'));
