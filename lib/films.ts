@@ -124,6 +124,51 @@ function film(
 
 const filmsUnordered: Film[] = [
 {
+  "title": "Dave & Rubble | The Long Way Round",
+  "video": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/opr-films-20261203/dave-and-rubble-the-long-way-round-final.mp4",
+  "poster": "/images/films/watch-dave-and-rubble-the-long-way-round.jpg",
+  "captions": "/captions/dave-and-rubble-the-long-way-round.vtt",
+  "description": "Pauline shared a cake recipe with Lesley, who passed it to OPR. Dave and Rubble celebrate a recipe making its way between friends.",
+  "transcript": "Dave: Pauline shared it with Lesley.\nDave: Lesley shared it with us.\nRubble: Cake has an excellent social life.",
+  "recipeSlug": "lesleys-italian-cherry-pound-cake",
+  "uploadDate": "2026-12-03T18:00:00Z",
+  "durationSeconds": 13.0,
+  "width": 720,
+  "height": 1280,
+  "posterWidth": 720,
+  "posterHeight": 1280
+},
+{
+  "title": "Dave & Rubble | The Phone Call",
+  "video": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/opr-films-20261203/dave-and-rubble-the-phone-call-final.mp4",
+  "poster": "/images/films/watch-dave-and-rubble-the-phone-call.jpg",
+  "captions": "/captions/dave-and-rubble-the-phone-call.vtt",
+  "description": "Dave photographs Robin’s mum’s gingerbread. Rubble thinks cake deserves a conversation. Watch the film, then bake the family recipe.",
+  "transcript": "Rubble: Who’s that for?\nDave: Robin. Made his mum’s gingerbread.\nRubble: Ring him. Cake deserves a conversation.",
+  "recipeSlug": "robin-vaughans-gingerbread",
+  "uploadDate": "2026-12-03T18:00:00Z",
+  "durationSeconds": 13.0,
+  "width": 720,
+  "height": 1280,
+  "posterWidth": 720,
+  "posterHeight": 1280
+},
+{
+  "title": "Dave & Rubble | The Doorbell",
+  "video": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/opr-films-20261203/dave-and-rubble-the-doorbell-final.mp4",
+  "poster": "/images/films/watch-dave-and-rubble-the-doorbell.jpg",
+  "captions": "/captions/dave-and-rubble-the-doorbell.vtt",
+  "description": "The doorbell rings just as Dave serves Sam and Nadine’s shepherd’s pie. Rubble suspects dinner was the invitation.",
+  "transcript": "Dave: Perfect timing.\nRubble: Did you invite them?\nDave: Mentioned shepherd’s pie.\nRubble: That’ll do it.",
+  "recipeSlug": "sams-shepherds-pie",
+  "uploadDate": "2026-12-03T18:00:00Z",
+  "durationSeconds": 13.041666666666666,
+  "width": 720,
+  "height": 1280,
+  "posterWidth": 720,
+  "posterHeight": 1280
+},
+{
   "title": "Dave & Rubble | Christmas Dinner for Two",
   "video": "https://kag2qb9d0la7upu4.public.blob.vercel-storage.com/christmas-films-20261130/dave-and-rubble-christmas-dinner-for-two-final.mp4",
   "poster": "/images/films/watch-dave-and-rubble-christmas-dinner-for-two.jpg",
