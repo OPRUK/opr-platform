@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-brand text-4xl font-semibold leading-none tracking-[0.01em]">
-            Other People&apos;s Recipes<sup aria-hidden="true" className="ml-0.5 align-super text-[0.3em]">™</sup>
+            Other People&apos;s Recipes<sup aria-hidden="true" className="ml-0.5 align-super text-[0.3em]">®</sup>
           </p>
           <p className="mt-5 max-w-sm leading-7 text-[#DDB765]">
             Preserving recipes. Celebrating people. Sharing stories around the
@@ -121,8 +121,8 @@ export default function Footer() {
         <div>
           <p>© {new Date().getFullYear()} Other People&apos;s Recipes. Every Recipe has a Story.</p>
           <p className="mt-2 max-w-xl text-xs leading-5 text-[#BFA77B]">
-            Other People&apos;s Recipes™ and OPR® are trade marks of OTHER PEOPLES
-            RECIPES LTD. UK trade mark applications pending.
+            Other People&apos;s Recipes® and OPR® are registered UK trade marks of OTHER PEOPLES
+            RECIPES LTD. UK registration numbers UK00004430845 and UK00004430841.
           </p>
         </div>
         <p className="flex flex-wrap gap-4">
