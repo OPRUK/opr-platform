@@ -14,7 +14,7 @@ export default function SplashScreen() {
           priority
         />
         <Eyebrow tone="cream" className="mb-[18px]">
-          Other People&apos;s Recipes™
+          Other People&apos;s Recipes®
         </Eyebrow>
         <h1 className="font-display text-[56px] leading-[0.98] text-[#EED8B2]">Every Recipe has a Story.</h1>
         <Divider className="my-7 bg-[#EED8B2]/60" />
