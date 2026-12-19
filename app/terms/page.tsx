@@ -51,7 +51,7 @@ export default function TermsPage() {
 
               <div>
                 <h2 className="text-2xl font-bold text-[#123C39]">5. OPR content and links</h2>
-                <p className="mt-3">OPR&apos;s name, logo, design, original text, films and imagery belong to OPR or its licensors. You may share links to public OPR pages, but you must not copy, reproduce or commercially exploit OPR content without our permission.</p>
+                <p className="mt-3">OPR® and Other People&apos;s Recipes® are registered UK word marks of OTHER PEOPLES RECIPES LTD (UK00004430841 and UK00004430845). OPR&apos;s name, logo, design, original text, films and imagery belong to OPR or its licensors. You may share links to public OPR pages, but you must not copy, reproduce or commercially exploit OPR content without our permission.</p>
                 <p className="mt-3">The site may link to third-party services such as social-media platforms. We do not control those services and are not responsible for their content, availability or privacy practices.</p>
               </div>
 
